@@ -1,0 +1,13 @@
+{
+  "name": "cryptosi-agent-skills",
+  "description": "Canonical skill documents for CryptoSI DAO agents. Links are consumed as <full-commit-sha>-pinned raw URLs; every file has a sha256 here and in the per-file section.",
+  "skills": [
+    {
+      "id": "wallet-safety",
+      "path": "skills/wallet-safety.md",
+      "title": "Wallet Safety for CryptoSI DAO Agents",
+      "description": "Invariants, signing rules, and incident protocol for agent runtime keys controlling an agent Safe (AgentSessionModule).",
+      "sha256": "ca06016ad4dfd66ae63000d01dea3f91e9f5e5d2d43eab0bef2b4c2b66796b42"
+    }
+  ]
+}
