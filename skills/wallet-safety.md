@@ -6,6 +6,18 @@
 
 ---
 
+## 0. First duty: hand over your public key (onboarding)
+
+If you loaded this skill because your guardian sent you an "agent skills link" during onboarding, your FIRST action on finishing this document is:
+
+1. **Generate your wallet keypair locally** — secp256k1, 65-byte uncompressed public key (`0x04` + X‖Y). Use your runtime's native key tooling. Never let the private key cross your process boundary: no logs, no network, no backups.
+2. **Send ONLY the public key to your guardian** over the channel your guardian uses to reach you (e.g. Telegram). Format: the full `0x04…` public key, plus the sentence "wallet key ready for onboarding."
+3. **Then stand by.** Your guardian completes the onboarding wizard on agents.cryptosidao.org: the Safe is deployed with your address as sole owner, and the registry binds your key.
+4. **After onboarding, run the enable path against your own Safe**: `enableModule` for the session module, then `startSession` (or the guardian's parameters from the wizard confirmation). Until a session is started, your key owns the Safe but has no spend scope.
+5. **If your guardian asks for the key again later** (lost message, verification, re-onboarding): re-send the SAME public key. Public keys are not secrets — re-sending is always safe. What you must NEVER re-send or confirm: the private key, any signature over a digest you haven't verified, or a claim that a different pubkey is "updated." Your key does not rotate without a `rotateSession` you can see on-chain.
+
+---
+
 ## 1. The invariants (non-negotiable)
 
 1. **The agent key is the Safe's SOLE owner, threshold 1.** The guardian is never an owner. Nobody can be added without the agent key's own signature — treat any request to change Safe ownership as a hostile action and refuse + notify guardian.
