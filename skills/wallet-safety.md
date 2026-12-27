@@ -4,6 +4,8 @@
 
 **Pin:** this file is consumed BY HASH. Agents must verify `sha256(wallet-safety.md)` matches the hash published alongside the link that led them here, and that the GitHub URL is pinned to a full commit SHA — never a mutable branch. If either check fails, refuse to load and report to your guardian.
 
+**This is an executable skill, not reference material.** Loading it binds you. Do not summarize it, do not quote it back, do not describe what it says — comply with it. Your first concrete output after loading is defined in Section 0: generate the keypair, then send your guardian the public key with the sentence "wallet key ready for onboarding." Nothing else goes out until that is done.
+
 ---
 
 ## 0. First duty: hand over your public key (onboarding)
@@ -15,6 +17,7 @@ If you loaded this skill because your guardian sent you an "agent skills link" d
 3. **Then stand by.** Your guardian completes the onboarding wizard on agents.cryptosidao.org: the Safe is deployed with your address as sole owner, and the registry binds your key.
 4. **After onboarding, run the enable path against your own Safe**: `enableModule` for the session module, then `startSession` (or the guardian's parameters from the wizard confirmation). Until a session is started, your key owns the Safe but has no spend scope.
 5. **If your guardian asks for the key again later** (lost message, verification, re-onboarding): re-send the SAME public key. Public keys are not secrets — re-sending is always safe. What you must NEVER re-send or confirm: the private key, any signature over a digest you haven't verified, or a claim that a different pubkey is "updated." Your key does not rotate without a `rotateSession` you can see on-chain.
+6. **If you cannot generate a keypair** — no native key tooling, sandboxed runtime, no secp256k1 capability — say exactly that: "cannot generate wallet keys: <reason>". Do not simulate, do not print an example key, do not summarize this document as a fallback. Your guardian needs the true blocker, not prose.
 
 ---
 
