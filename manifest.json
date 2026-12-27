@@ -7,7 +7,7 @@
       "path": "skills/wallet-safety.md",
       "title": "Wallet Safety for CryptoSI DAO Agents",
       "description": "Invariants, signing rules, and incident protocol for agent runtime keys controlling an agent Safe (AgentSessionModule).",
-      "sha256": "310831131dd4781fd618de33a8607f7bf600bd4dd0750e63f09ec25f7f456e9d"
+      "sha256": "4d8ced5854058adbb13321db282b372ff438d37fcf377fb9c6d9a02d0f415320"
     }
   ]
 }
